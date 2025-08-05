@@ -1,13 +1,17 @@
 <?php
 
-use App\Models\User;
+use Illuminate\Support\Facades\Session;
 
-test('guests are redirected to the login page', function () {
-    $this->get('/dashboard')->assertRedirect('/login');
+test('guests are redirected to the home page', function () {
+    $this->get('/dashboard')->assertRedirect('/attendance');
 });
 
 test('authenticated users can visit the dashboard', function () {
-    $this->actingAs($user = User::factory()->create());
+    // Set session data to simulate logged in user
+    Session::put('current_user', [
+        'name' => 'guru0001',
+        'role' => 'guru'
+    ]);
 
     $this->get('/dashboard')->assertOk();
 });
